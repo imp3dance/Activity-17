@@ -1,0 +1,23 @@
+1. What is the purpose of Splunk in cybersecurity?
+Splunk serves as an enterprise-grade SIEM (Security Information and Event Management) and log aggregation engine. Its primary purpose is to ingest massive streams of unstructured, time-series machine data from heterogeneous sources (firewalls, EDR agents, operating systems, cloud environments), index that data into a searchable database, and correlate disparate events. It acts as the centralized "single pane of glass" for threat hunting, automated alerting, compliance auditing, and incident response orchestration.
+
+2. Why is log monitoring important in SOC operations?
+Log monitoring is the operational backbone of a Security Operations Center (SOC) because logs provide the definitive forensic audit trail of network activity. Without continuous log collection, analysts suffer from complete infrastructure blindness, leaving them unable to track lateral movement, identity compromise, or data exfiltration. Log data provides the fuel for correlation engines to detect anomalies, calculate threat baselines, and dramatically reduce the Mean Time to Detect (MTTD) and Mean Time to Respond (MTTR) during an active intrusion.
+
+3. What happens if Splunk services fail to start?
+If the core Splunk daemon (splunkd) or dependency services fail to initialize, it triggers an immediate monitoring outage. The consequences include:
+
+- The Splunk indexers cannot accept incoming traffic. Forwarders on target endpoints will begin buffering log data locally up to their designated cache limits (maxQueueSize); if the outage outlasts the buffer capacity, logs will be dropped, resulting in permanent forensic data loss.
+
+- Real-time correlation rules, scheduled detection scripts, and compliance reports fail to execute, leaving the organization vulnerable to unalerted active attacks.
+
+- The Splunk Web interface on port 8000 will throw a connectivity error, preventing SOC analysts from running queries or conducting investigations.
+
+4. Why should administrator passwords be strong?
+The administrative account of a SIEM platform holds the highest level of trust and visibility across an enterprise architecture. A weak admin credential leaves the organization vulnerable to credential stuffing and brute-force attacks. If compromised, an adversary gains:
+
+- Access to all indexed corporate intelligence, configuration structures, and sensitive Personally Identifiable Information (PII) running across the entire network.
+
+- The ability to delete historical logs (erasing their own footprints), disable active security alert rules, or tamper with detection logic.
+
+- The leverage to modify data inputs or deploy custom apps to execute code on downstream indexers or endpoints.
